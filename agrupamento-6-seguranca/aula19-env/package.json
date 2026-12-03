@@ -1,0 +1,10 @@
+{
+  "name": "aula19-env",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "dotenv": "^18.0.10"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "v1_...",
+  "status": "completed",
+  "model": "gemini-3.5-flash-lite",
+  "steps": [
+    { "type": "model_output",
+      "content": [ { "type": "text", "text": "Uma API é..." } ] }
+  ],
+  "usage": { "total_input_tokens": 21, "total_output_tokens": 48, "total_tokens": 69 }
+}

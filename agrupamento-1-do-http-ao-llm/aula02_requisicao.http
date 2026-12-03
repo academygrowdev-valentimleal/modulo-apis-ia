@@ -1,0 +1,29 @@
+# --------------------------------------------------------------------------
+# Aula 2 – Anatomia de uma chamada a um LLM
+#
+# Conceito: estrutura de uma requisição: endereço, cabeçalho com a chave e corpo JSON
+#
+# Onde está na documentação do Gemini (consultada em 30/11/2026):
+#   - Referência da Interactions API: https://ai.google.dev/api/interactions-api-v1
+#       Método de criação de interações: campos model, input,
+#       system_instruction e generation_config
+#   - Chaves de API: https://ai.google.dev/gemini-api/docs/api-key
+#       Seção sobre enviar a chave no cabeçalho x-goog-api-key
+#
+# Arquivo de leitura, não de execução: mostra a forma da requisição. Nunca
+# cole a chave real em arquivos que vão para o Git.
+#
+# Vale para qualquer LLM: os nomes dos campos mudam de provedor para
+# provedor. Antes de adaptar, leia a documentação da ferramenta escolhida.
+# --------------------------------------------------------------------------
+
+POST https://generativelanguage.googleapis.com/v1beta/interactions
+x-goog-api-key: <sua chave>
+Content-Type: application/json
+
+{
+  "model": "gemini-3.5-flash-lite",
+  "system_instruction": "Responda como um professor paciente.",
+  "input": "Explique em duas frases o que é uma API.",
+  "generation_config": { "max_output_tokens": 300 }
+}
