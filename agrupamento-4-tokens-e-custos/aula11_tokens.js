@@ -24,12 +24,17 @@ const MODELO = "gemini-3.5-flash-lite";
 
 const textos = {
   "Português": "O pedido do cliente foi entregue com atraso de cinco dias.",
+
   "Inglês": "The customer's order was delivered five days late.",
+
   "JSON": '{"cliente": "Ana", "pedido": 123, "atraso_dias": 5}',
+
   "Código": "function atraso(dias) { return dias > 3; }",
 };
 
 for (const [nome, texto] of Object.entries(textos)) {
+  // Projeta a quantidade de tokens da iteração com o modelo, sem enviar a requisição de interação
   const r = await client.models.countTokens({ model: MODELO, contents: texto });
+
   console.log(`${nome.padEnd(10)} ${String(texto.length).padStart(3)} caracteres -> ${r.totalTokens} tokens`);
 }

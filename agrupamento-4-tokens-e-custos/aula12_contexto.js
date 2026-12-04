@@ -12,7 +12,7 @@
 // Troque TURNOS para 1, 2 e 10 e compare os tokens de entrada da última
 // pergunta.
 //
-// Como rodar (a partir da raiz do material): node --env-file=.env agrupamento-4-tokens-e-custos/aula12_contexto.js
+// Como rodar (a partir da raiz do material): node agrupamento-4-tokens-e-custos/aula12_contexto.js
 //
 // Vale para qualquer LLM: os nomes dos campos mudam de provedor para
 // provedor. Antes de adaptar, leia a documentação da ferramenta escolhida.
@@ -22,12 +22,17 @@ import { GoogleGenAI } from "@google/genai";
 
 const client = new GoogleGenAI({});
 const MODELO = "gemini-3.5-flash-lite";
-const TURNOS = 2; // troque para 10 e compare
+const TURNOS = 2; // troque para 2 e compare
 
 const info = await client.models.get({ model: MODELO });
 console.log("Limite de entrada:", info.inputTokenLimit, "| Limite de saída:", info.outputTokenLimit);
 
-const texto = (msg) => ({ type: "user_input", content: [{ type: "text", text: msg }] });
+const texto = (msg) => {
+  return {
+    type: "user_input",
+    content: [{ type: "text", text: msg }]
+  }
+};
 
 // Mantém só os n últimos turnos, cortando sempre no início de uma pergunta
 function manterUltimosTurnos(historico, n) {
@@ -45,8 +50,12 @@ const perguntas = [
 
 for (const pergunta of perguntas) {
   historico.push(texto(pergunta));
+
   historico = manterUltimosTurnos(historico, TURNOS);
+
   const r = await client.interactions.create({ model: MODELO, store: false, input: historico });
+
   historico.push(...r.steps);
+
   console.log(`${pergunta.slice(0, 35).padEnd(35)} | tokens de entrada: ${r.usage.total_input_tokens}`);
 }

@@ -30,11 +30,13 @@ const PRECOS = { // US$ por milhão de tokens [entrada, saída]; confira na pág
 function custo(modelo, uso) {
   const [entrada, saida] = PRECOS[modelo];
   const tokensSaida = uso.total_output_tokens + (uso.total_thought_tokens ?? 0);
+
   return (uso.total_input_tokens / 1e6) * entrada + (tokensSaida / 1e6) * saida;
 }
 
 const client = new GoogleGenAI({});
 for (const modelo of Object.keys(PRECOS)) {
   const r = await client.interactions.create({ model: modelo, input: "Resuma em 5 linhas o que é uma API." });
+
   console.log(`${modelo.padEnd(24)} US$ ${custo(modelo, r.usage).toFixed(6)}`);
 }
