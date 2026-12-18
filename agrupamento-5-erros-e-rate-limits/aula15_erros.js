@@ -29,6 +29,6 @@ async function chamar(rotulo, chave, corpo) {
   console.log((await r.text()).slice(0, 300), "\n");
 }
 
-await chamar("Chave errada", "chave-invalida", { model: "gemini-3.5-flash-lite", input: "Oi" });
-await chamar("Modelo que não existe", CHAVE, { model: "gemini-modelo-inventado", input: "Oi" });
-await chamar("Parâmetro inventado", CHAVE, { model: "gemini-3.5-flash-lite", input: "Oi", parametro_inventado: 1 });
+// await chamar("Chave errada", "chave-invalida", { model: "gemini-3.5-flash-lite", input: "Oi" });
+// await chamar("Modelo que não existe", CHAVE, { model: "gemini-modelo-inventado", input: "Oi" });
+// await chamar("Parâmetro inventado", CHAVE, { model: "gemini-3.5-flash-lite", input: "Oi", parametro_inventado: 1 });
